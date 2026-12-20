@@ -1,0 +1,33 @@
+# Secrets and local configuration: never commit these
+.env
+.env.*
+!.env.example
+api-variable-nvidia.txt
+*.pem
+*.key
+
+# Node
+node_modules/
+.next/
+dist/
+build/
+*.log
+npm-debug.log*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local databases
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
