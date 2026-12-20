@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Satoshi (Fontshare), la tipografía de LiftFreelance. Variable: 300-900. */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-Variable.ttf") format("truetype");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-VariableItalic.ttf") format("truetype");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Paleta LiftFreelance
+   primary  #62F22B (verde)   secondary #84B4FF (celeste)
+   light: fondo #E9EEF6, cards #FFFFFF, texto #262628
+   dark:  fondo #000000, cards #18181A, bordes #242424
+   Los destacados usan la misma paleta: "Mejor precio" = verde,
+   "Recomendada" = celeste. *-ink es la versión legible como TEXTO
+   (el verde puro sobre blanco no se lee).
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --radius: 1rem;
+
+  --background: #e9eef6;
+  --foreground: #0b0b0c;
+  --card: #ffffff;
+  --card-foreground: #262628;
+  --popover: #ffffff;
+  --popover-foreground: #262628;
+
+  --primary: #62f22b;
+  --primary-foreground: #000000;
+  --secondary: #84b4ff;
+  --secondary-foreground: #000000;
+  --accent: #62f22b;
+  --accent-foreground: #000000;
+
+  --muted: #e9eef6;
+  --muted-foreground: #64686a;
+  --destructive: #ef4444;
+  --border: #d6dce3;
+  --input: #dde2ea;
+  --ring: #3fae17;
+
+  --deal: #62f22b;
+  --deal-ink: #237a0a;
+  --deal-soft: rgb(98 242 43 / 0.22);
+  --pick: #84b4ff;
+  --pick-ink: #1f5fc8;
+  --pick-soft: rgb(132 180 255 / 0.22);
+  --drop: #237a0a;
+  --rise: #d92d20;
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #18181a;
+  --card-foreground: #ffffff;
+  --popover: #18181a;
+  --popover-foreground: #ffffff;
+
+  --muted: #18181a;
+  --muted-foreground: #969698;
+  --destructive: #f05252;
+  --border: #242424;
+  --input: #242424;
+  --ring: #62f22b;
+
+  --deal-ink: #62f22b;
+  --deal-soft: rgb(98 242 43 / 0.12);
+  --pick-ink: #84b4ff;
+  --pick-soft: rgb(132 180 255 / 0.14);
+  --drop: #62f22b;
+  --rise: #ff6b5e;
+}
+
+@theme inline {
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-deal: var(--deal);
+  --color-deal-ink: var(--deal-ink);
+  --color-deal-soft: var(--deal-soft);
+  --color-pick: var(--pick);
+  --color-pick-ink: var(--pick-ink);
+  --color-pick-soft: var(--pick-soft);
+  --color-drop: var(--drop);
+  --color-rise: var(--rise);
+
+  --animate-rise-in: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-glow: glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes glow {
+  from {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(6%, 4%, 0) scale(1.12);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Escalonado de entrada: cada hijo con --i se retrasa un poco más. */
+.stagger > * {
+  animation: var(--animate-rise-in);
+  animation-delay: calc(min(var(--i, 0), 12) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger > *,
+  .animate-rise-in,
+  .animate-glow {
+    animation: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Barras de desplazamiento con el color de la marca.
+   - Chrome 121+ y Firefox usan las propiedades estándar
+     (scrollbar-width / scrollbar-color). Ojo: cuando están definidas,
+     Chrome IGNORA los ::-webkit-scrollbar, así que van las dos cosas.
+   - Safari sólo entiende ::-webkit-scrollbar.
+   En modo claro el verde puro casi no se ve sobre #E9EEF6: se usa uno
+   más oscuro. Track transparente: la barra "flota" sobre el fondo.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --scroll-thumb: #45b91a;
+  --scroll-thumb-hover: #2f8d0f;
+}
+.dark {
+  --scroll-thumb: rgb(98 242 43 / 0.75);
+  --scroll-thumb-hover: #62f22b;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border-radius: 999px;
+  /* Borde transparente + background-clip: la barra se ve fina (6 px) pero el
+     área para agarrarla con el mouse es más cómoda. */
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Filas que se deslizan de costado (chips de tiendas en celular): sin barra. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
